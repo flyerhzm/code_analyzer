@@ -12,5 +12,5 @@ RSpec.configure do |config|
 end
 
 def parse_content(content)
-  Sexp.from_array(Ripper::SexpBuilder.new(content).parse)[1]
+  CodeAnalyzer::Node.from_prism(Prism.parse(content).value).children.first
 end

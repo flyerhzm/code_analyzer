@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module CodeAnalyzer
-  # A checker class that takes charge of checking the sexp.
+  # A checker class that takes charge of checking the ruby nodes.
   class Checker
     # interesting nodes that the check will parse.
     def interesting_nodes
@@ -21,26 +21,26 @@ module CodeAnalyzer
       interesting_files.any? { |pattern| node_file =~ pattern }
     end
 
-    # delegate to start_### according to the sexp_type, like
+    # delegate to start_### according to the node_type, like
     #
     #     start_call
     #     start_def
     #
-    # @param [Sexp] node
+    # @param [CodeAnalyzer::Node] node
     def node_start(node)
       @node = node
-      self.class.get_callbacks("start_#{node.sexp_type}".to_sym).each { |block| self.instance_exec(node, &block) }
+      self.class.get_callbacks("start_#{node.node_type}".to_sym).each { |block| self.instance_exec(node, &block) }
     end
 
-    # delegate to end_### according to the sexp_type, like
+    # delegate to end_### according to the node_type, like
     #
     #     end_call
     #     end_def
     #
-    # @param [Sexp] node
+    # @param [CodeAnalyzer::Node] node
     def node_end(node)
       @node = node
-      self.class.get_callbacks("end_#{node.sexp_type}".to_sym).each { |block| self.instance_exec(node, &block) }
+      self.class.get_callbacks("end_#{node.node_type}".to_sym).each { |block| self.instance_exec(node, &block) }
     end
 
     # add an warning.

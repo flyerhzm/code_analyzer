@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module CodeAnalyzer::CheckingVisitor
-  # This is the default checking visitor to check ruby sexp nodes.
+  # This is the default checking visitor to check ruby nodes.
   class Default < Base
     def initialize(options = {})
       super
@@ -15,7 +15,7 @@ module CodeAnalyzer::CheckingVisitor
       end
     end
 
-    # check the ruby sexp nodes for the ruby file.
+    # check the ruby nodes for the ruby file.
     #
     # @param [String] filename is the filename of ruby code.
     # @param [String] content is the content of ruby file.
@@ -38,18 +38,18 @@ module CodeAnalyzer::CheckingVisitor
     # @param [String] filename is the filename of ruby code.
     # @param [String] content is the content of ruby file.
     def parse(filename, content)
-      Sexp.from_array(Ripper::SexpBuilder.new(content).parse)
+      CodeAnalyzer::Node.from_prism(Prism.parse(content).value)
     rescue Exception
-      raise AnalyzerException.new("#{filename} looks like it's not a valid Ruby file.  Skipping...")
+      raise CodeAnalyzer::AnalyzerException.new("#{filename} looks like it's not a valid Ruby file.  Skipping...")
     end
 
-    # recursively check ruby sexp node.
+    # recursively check ruby node.
     #
     # 1. it triggers the interesting checkers' start callbacks.
-    # 2. recursively check the sexp children.
+    # 2. recursively check the node children.
     # 3. it triggers the interesting checkers' end callbacks.
     def check_node(node)
-      checkers = @checks[node.sexp_type]
+      checkers = @checks[node.node_type]
 
       checkers.each { |checker| checker.node_start(node) if checker.parse_file?(node.file) } if checkers
       node.children.each do |child_node|

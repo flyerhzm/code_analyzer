@@ -16,8 +16,9 @@ Gem::Specification.new do |gem|
   gem.name          = "code_analyzer"
   gem.require_paths = ["lib"]
   gem.version       = CodeAnalyzer::VERSION
+  gem.required_ruby_version = ">= 3.3"
 
-  gem.add_dependency "sexp_processor"
+  gem.add_dependency "prism", ">= 1.9.0"
   gem.add_development_dependency "rspec"
   gem.add_development_dependency "rake"
 end
