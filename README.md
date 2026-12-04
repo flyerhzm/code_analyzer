@@ -31,4 +31,4 @@ Or install it yourself as:
 4. Push to the branch (`git push origin my-new-feature`)
 5. Create new Pull Request
 
-[1]: https://github.com/railsbp/rails_best_practices
+[1]: https://github.com/flyerhzm/rails_best_practices
