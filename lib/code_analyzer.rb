@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'code_analyzer/version'
-require 'code_analyzer/nil'
 require 'code_analyzer/node'
 
 module CodeAnalyzer

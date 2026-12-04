@@ -105,7 +105,7 @@ module CodeAnalyzer
     end
 
     def grep_node(options)
-      result = CodeAnalyzer::Nil.new
+      result = nil
       grep_nodes(options) do |node|
         result = node
         break
@@ -270,9 +270,9 @@ module CodeAnalyzer
 
     def hash_value(key)
       pair = hash_pairs&.find { |pair_node| key == pair_node.key }
-      return CodeAnalyzer::Nil.new unless pair
+      return nil unless pair
 
-      pair.children[1] || CodeAnalyzer::Nil.new
+      pair.children[1]
     end
 
     def hash_size
@@ -284,7 +284,7 @@ module CodeAnalyzer
     end
 
     def hash_values
-      hash_pairs&.map { |pair_node| pair_node.children[1] || CodeAnalyzer::Nil.new }
+      hash_pairs&.map { |pair_node| pair_node.children[1] }
     end
 
     def key
@@ -460,7 +460,7 @@ module CodeAnalyzer
       end
 
       def build(node)
-        return CodeAnalyzer::Nil.new if node.nil?
+        return nil if node.nil?
         return wrap(node.value) if node.is_a?(Prism::ImplicitNode) && node.respond_to?(:value)
         return @cache[node] if @cache.key?(node)
 
@@ -589,7 +589,7 @@ module CodeAnalyzer
                        when Prism::SplatNode
                          Node.new(:splat, [wrap(node.expression)], prism_node: node)
                        when Prism::BlockArgumentNode
-                         node.expression ? wrap(node.expression) : CodeAnalyzer::Nil.new
+                         wrap(node.expression)
                        when Prism::BeginNode
                          wrap_begin(node)
                        when Prism::RescueNode
@@ -730,7 +730,7 @@ module CodeAnalyzer
       end
 
       def constant_name(node, single_type)
-        return CodeAnalyzer::Nil.new if node.nil?
+        return nil if node.nil?
 
         if node.is_a?(Prism::ConstantPathNode) && node.parent
           Node.new(single_type == :const_ref ? :const_path_ref : :const_path_ref,
@@ -1176,7 +1176,7 @@ module CodeAnalyzer
         when Prism::SplatNode
           wrap(arg.expression)
         when Prism::BlockArgumentNode
-          arg.expression ? wrap(arg.expression) : CodeAnalyzer::Nil.new
+          wrap(arg.expression)
         else
           wrap(arg)
         end
