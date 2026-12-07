@@ -154,6 +154,18 @@ describe CodeAnalyzer::Node do
     end
   end
 
+  describe 'empty parentheses' do
+    it 'should build void_stmt content for a bare ()' do
+      node = parse_content('()')
+      expect(node.grep_node(node_type: :paren).children.map(&:node_type)).to eq [:void_stmt]
+    end
+
+    it 'should build void_stmt content for the value of an assignment' do
+      node = parse_content('CANDIDATE_FILENAMES_ARY = ()')
+      expect(node.grep_node(node_type: :paren).children.map(&:node_type)).to eq [:void_stmt]
+    end
+  end
+
   describe 'grep_nodes' do
     before :each do
       content = <<-EOF

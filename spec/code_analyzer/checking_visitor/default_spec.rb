@@ -40,5 +40,9 @@ module CodeAnalyzer::CheckingVisitor
 
       visitor.check(filename, content)
     end
+
+    it 'should not raise when content contains empty parentheses' do
+      expect { visitor.check('dummy.rb', 'CANDIDATE_FILENAMES_ARY = ()') }.not_to raise_error
+    end
   end
 end

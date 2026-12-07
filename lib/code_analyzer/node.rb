@@ -1022,6 +1022,8 @@ module CodeAnalyzer
         content =
           if body.is_a?(Prism::StatementsNode)
             build_statements(body)
+          elsif body.nil?
+            Node.new(:void_stmt)
           else
             wrap(body)
           end
