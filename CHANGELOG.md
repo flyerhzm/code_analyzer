@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1 (2026-12-07)
+
+* Fix NoMethodError on empty parentheses, such as `x = ()`
+* Make `AnalyzerException` inherit from `StandardError`
+
 ## 0.7.0 (2026-12-04)
 
 * Parse Ruby with Prism instead of Ripper, drop sexp_processor

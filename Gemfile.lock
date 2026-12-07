@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    code_analyzer (0.7.0)
+    code_analyzer (0.7.1)
       prism (>= 1.9.0)
 
 GEM
@@ -35,4 +35,4 @@ DEPENDENCIES
   rspec
 
 BUNDLED WITH
-   4.0.20
+  4.0.20
