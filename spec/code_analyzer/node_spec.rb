@@ -166,6 +166,17 @@ describe CodeAnalyzer::Node do
     end
   end
 
+  describe 'beginless and endless ranges' do
+    it 'should not include nil children' do
+      node = parse_content('x = 1..; y = ..2; z = 3...')
+      %i[dot2 dot3].each do |type|
+        node.grep_nodes(node_type: type) do |range_node|
+          expect(range_node.children).to all(be_a(CodeAnalyzer::Node))
+        end
+      end
+    end
+  end
+
   describe 'grep_nodes' do
     before :each do
       content = <<-EOF

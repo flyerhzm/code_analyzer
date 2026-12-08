@@ -44,5 +44,11 @@ module CodeAnalyzer::CheckingVisitor
     it 'should not raise when content contains empty parentheses' do
       expect { visitor.check('dummy.rb', 'CANDIDATE_FILENAMES_ARY = ()') }.not_to raise_error
     end
+
+    it 'should not raise when content contains endless or beginless ranges' do
+      expect { visitor.check('dummy.rb', 'x = 1..') }.not_to raise_error
+      expect { visitor.check('dummy.rb', 'x = 1...') }.not_to raise_error
+      expect { visitor.check('dummy.rb', 'x = ..1') }.not_to raise_error
+    end
   end
 end

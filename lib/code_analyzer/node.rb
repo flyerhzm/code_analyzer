@@ -1014,7 +1014,7 @@ module CodeAnalyzer
 
       def wrap_range(node)
         type = node.operator_loc&.slice == '...' ? :dot3 : :dot2
-        Node.new(type, [wrap(node.left), wrap(node.right)], prism_node: node)
+        Node.new(type, [wrap(node.left), wrap(node.right)].compact, prism_node: node)
       end
 
       def wrap_parentheses(node)
