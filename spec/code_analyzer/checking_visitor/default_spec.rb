@@ -50,5 +50,15 @@ module CodeAnalyzer::CheckingVisitor
       expect { visitor.check('dummy.rb', 'x = 1...') }.not_to raise_error
       expect { visitor.check('dummy.rb', 'x = ..1') }.not_to raise_error
     end
+
+    context 'with anonymous argument forwarding' do
+      let(:visitor) { Default.new(checkers: []) }
+
+      ['def a(*); b(*); end', 'def a(**); b(**); end'].each do |content|
+        it "checks #{content.inspect} without raising" do
+          expect { visitor.check('filename', content) }.not_to raise_error
+        end
+      end
+    end
   end
 end

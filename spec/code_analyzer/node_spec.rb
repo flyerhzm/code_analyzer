@@ -900,4 +900,13 @@ describe CodeAnalyzer::Node do
       expect(node1.remove_line_and_column).to eq node2.remove_line_and_column
     end
   end
+
+  describe 'equality with anonymous argument forwarding' do
+    it 'compares calls that forward an anonymous splat' do
+      node = CodeAnalyzer::Node.from_prism(Prism.parse('b(*)').value)
+      other = CodeAnalyzer::Node.from_prism(Prism.parse('b(*)').value)
+
+      expect(node).to eq other
+    end
+  end
 end
