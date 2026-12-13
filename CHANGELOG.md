@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3 (2026-12-13)
+
+* Fix NoMethodError on anonymous argument forwarding
+
 ## 0.7.2 (2026-12-08)
 
 * Fix NoMethodError on beginless or endless ranges, such as `x = 1..`, `x = 1...` and `x = ..1`

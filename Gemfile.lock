@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    code_analyzer (0.7.2)
+    code_analyzer (0.7.3)
       prism (>= 1.9.0)
 
 GEM
