@@ -53,6 +53,9 @@ module CodeAnalyzer::CheckingVisitor
 
       checkers.each { |checker| checker.node_start(node) if checker.parse_file?(node.file) } if checkers
       node.children.each do |child_node|
+        # Prism leaves no node for an anonymous argument such as `b(*)` or `b(**)`.
+        next if child_node.nil?
+
         child_node.file = node.file
         check_node(child_node)
       end

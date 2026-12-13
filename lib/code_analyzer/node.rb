@@ -416,7 +416,7 @@ module CodeAnalyzer
 
     def equivalence_key
       position = @prism_node ? [location_start_line, location_start_column] : nil
-      [@node_type, @value, @key, position, children.map(&:equivalence_key)]
+      [@node_type, @value, @key, position, children.map { |child| child&.equivalence_key }]
     end
 
     private
